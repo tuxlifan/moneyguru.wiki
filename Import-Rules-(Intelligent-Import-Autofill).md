@@ -24,9 +24,30 @@ Let's say we allowed the user to type into the import table new labels, so he ch
 | 1/2/14  | groceries                      |          |  56.34     |
 | 1/2/14  | groceries                      |          |  34.23     |
 
-Internally, moneyguru might keep some mapping of the originally imported names
+Internally, moneyguru might keep some mapping of the originally imported names.
 
 | Original Name                  | Mapped to Account Name |
 | -------------------------------|------------------------|
 | GBF Market Foods UIXXXCDE ** 3 | groceries              |
 | ACME ** 51332                  | groceries              |
+
+Next time, when the user did an import action, moneyguru would take this mapping and intelligently and automatically fill in the account name with the mapped account name.
+
+This would probably work for the majority of cases, and would be a worthwhile feature to add as described.  But, for the sake of argument, let's say the nonsense garbage at the end of the name is dependent on the mood of the bank's data entry specialist:  1 is for happy, 2 for unhappy, and 3 for miserable.  Also, the first part is the time of day XOR'd with a sweet, custom Cesar cipher piped into a base64 compressed and truncated [random number](http://xkcd.com/221/).  Pretty soon, our table is blowing up:
+
+| Original Name                  | Mapped to Account Name |
+| -------------------------------|------------------------|
+| GBF Market Foods UIXXXCDE ** 3 | groceries              |
+| GBF Market Foods UIAASVXS ** 2 | groceries              |
+| GBF Market Foods UIXADSXX ** 1 | groceries              |
+| GBF Market Foods UIOJOJAA ** 3 | groceries              |
+| ACME ** 51332                  | groceries              |
+
+Each time, the user is typing in the mapped account name and saying to herself, "moneyguru is dumb."  Additionally, maybe there is something in that name that will indicate to the user that they should append a certain description to the transaction.  For instance, maybe GBF Market Foods only sells produce, so they want to mark "produce" in the description whereas ACME only sells "turkeys and dynamite".  Again, the user is typing this in by hand each time, muttering obscenities.
+
+We'd like to avoid that impression, but we can't predict these subtleties.
+
+## Import Rules
+
+Enter an intelligent import autofill feature implemented through "Import Rules".  These will have a user interface inspired by [Outlook's e-mail management rules](https://support.office.com/en-ca/article/Manage-email-messages-by-using-rules-50307363-0e79-4f6a-95c0-04b922a2ff13) or the [if-this-then-that](https://ifttt.com/wtf) style.
+
