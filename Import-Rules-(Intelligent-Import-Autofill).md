@@ -51,3 +51,21 @@ We'd like to avoid that impression, but we can't predict these subtleties.
 
 Enter an intelligent import autofill feature implemented through "Import Rules".  These will have a user interface inspired by [Outlook's e-mail management rules](https://support.office.com/en-ca/article/Manage-email-messages-by-using-rules-50307363-0e79-4f6a-95c0-04b922a2ff13) or the [if-this-then-that](https://ifttt.com/wtf) style.
 
+So, now internal data table will start to expand a little bit, being the placeholder information for the following sentence: "If [Import Column's Row Information] [Is/Is Not] [Conditional] [Conditional Value], Then [Target Column of the Current Row] [Action] [Action Value]."
+
+Let's give a simple example before diving into each placeholder individually.
+
+| Column      | Is/Is Not | Conditional | Value         | Target      | Action     | Value     |
+|-------------|-----------|-------------|---------------|-------------|------------|-----------|
+| Description | Is        | Equal To    | ACME ** 51332 | Description | Changes To | groceries |
+
+That's what changing the import table manually will result in, that entry being added to our placeholder's table.  So let's take a look at what some of these placeholder table columns represent.
+
+* "Column" the name of the column being imported for each row.  It's value is the associated row's value.
+* "Is/Is Not" [is... well... is?](http://www.youtube.com/watch?v=4u2ZsoYWwJA&t=7m0s)
+* "Conditional" is the type of logical boolean test that is performed given the next value.
+* "Value" is that next value.
+* "Target" is the target column for the row after the rule has been processed.
+* "Action" is what to do to that column, for that row, using the next value if the conditional was satified.
+* "Value" is the next, next value.  Not the previous, next value.  Got it?
+
