@@ -94,6 +94,18 @@ Another interesting possibility for a later iteration is conjunction / disjuncti
 
 Everything up to the target column is the same, so it might be interesting to provide an "And" for Actions / Conditionals.
 
+This would suggest that perhaps our conditionals and our actions should be separate.  This might allow the user to select or apply an action regardless of the conditional, or change the conditional without affecting the action.
+
 ## Implementation
 
-TBD.
+There is a user experience, data flow, and logical component design.  We'll first examine the closest matching existing feature set.
+
+### Existing Features
+
+_User Experience_: Currently, the import window of MoneyGuru has a small section to the import window labeled, "Are some fields wrong?  Fix them!"  This comes with a small checkbox which allows the change to be applied to all accounts, which will apply the action to all open tabs and every row inside those tabs.
+
+The selectable changes include date format changes, switching the description and payee fields, and inverting the amount field.  These are really the action part of our import rules in the absence of conditionals.  
+
+This does match a little of our conditionals, however, in that the date fields are checked to ensure that left portion of the date field matches before allowing the rule to be applied.  For example, using a two digit year on the date field will not allow any of the date actions to be applied.  In addition, the actions also appear to be post-parsing.  You can see that any action can be applied twice, so our invert amounts can be applied twice to get the original result.  
+
+For the date actions, let's say we are importing a date field "02/03/2010".  This enables the "Fix" button, and pressing visually changes the "02/03/10" to "10/02/03".  Pressing again changes it back to the original representation, which would indicate that the data structure with parsed year was being used rather than the string being manipulated (otherwise it would no longer match and the rule could not be applied).
