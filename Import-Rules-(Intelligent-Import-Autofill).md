@@ -47,7 +47,7 @@ Each time, the user is typing in the mapped account name and saying to herself, 
 
 We'd like to avoid that impression, but we can't predict these subtleties.
 
-## Import Rules
+## Feature: Import Rules
 
 Enter an intelligent import autofill feature implemented through "Import Rules".  These will have a user interface inspired by [Outlook's e-mail management rules](https://support.office.com/en-ca/article/Manage-email-messages-by-using-rules-50307363-0e79-4f6a-95c0-04b922a2ff13) or the [if-this-then-that](https://ifttt.com/wtf) style.
 
@@ -55,17 +55,45 @@ So, now internal data table will start to expand a little bit, being the placeho
 
 Let's give a simple example before diving into each placeholder individually.
 
-| Column      | Is/Is Not | Conditional | Value         | Target      | Action     | Value     |
-|-------------|-----------|-------------|---------------|-------------|------------|-----------|
-| Description | Is        | Equal To    | ACME ** 51332 | Description | Changes To | groceries |
+| Column      | Is/Is Not | Conditional | Value         | Target   | Action | Value     |
+|-------------|-----------|-------------|---------------|----------|--------|-----------|
+| Description | Is        | Equal To    | ACME ** 51332 | Transfer | Set To | groceries |
 
 That's what changing the import table manually will result in, that entry being added to our placeholder's table.  So let's take a look at what some of these placeholder table columns represent.
 
 * "Column" the name of the column being imported for each row.  It's value is the associated row's value.
 * "Is/Is Not" [is... well... is?](http://www.youtube.com/watch?v=4u2ZsoYWwJA&t=7m0s)
 * "Conditional" is the type of logical boolean test that is performed given the next value.
-* "Value" is that next value.
+* "Value" is the parameter value for the conditional.
 * "Target" is the target column for the row after the rule has been processed.
 * "Action" is what to do to that column, for that row, using the next value if the conditional was satified.
-* "Value" is the next, next value.  Not the previous, next value.  Got it?
+* "Value" is the parameter value for the Action.
 
+Most of these are self-explanatory, but we want to fully enumerate possibilities for "Conditional" and "Action".  For "Conditional", the proposed values are
+
+* Equal To
+* Contains
+* Matches (Regular Expression)
+
+For "Action", the only value we might start off with is "Set To".  Other actions might be interesting, such as "Combine"/"Merge", which perhaps takes two or more columns the user designates to be merged.  See, for example [the csv loader's mergeable fields](../../tree/master/core/loader/csv.py#L44).  This would mean that there might be more than one value that would need to be presented to the user for selection.  This might be an interesting target for a later iteration on this feature.
+
+The user would be provided an interface (see UI section) for administering these rules:
+
+* Add a new group of rules (edit, rename, and delete)
+* Add a rule to a group (edit, rename, and delete)
+* Change the precedence (evaluation order) of a rule.
+* (Possible? Later iteration...) Choose whether the rule is enabled/disabled?
+* (Possible? Later iteration...) Choose whether the rule stops evaluation sequence of later rules when the condition is satisfied?
+
+Another interesting possibility for a later iteration is conjunction / disjunction.  Let's say we had two rules...
+
+| Column      | Is/Is Not | Conditional | Value         | Target      | Action | Value           |
+|-------------|-----------|-------------|---------------|-------------|--------|-----------------|
+| Description | Is        | Equal To    | ACME ** 51332 | Transfer    | Set To | groceries       |
+| Description | Is        | Equal To    | ACME ** 51332 | Description | Set To | food & dynamite |
+
+Everything up to the target column is the same, so it might be interesting to provide an "And" for Actions / Conditionals.
+
+## Implementation
+
+TBD.
