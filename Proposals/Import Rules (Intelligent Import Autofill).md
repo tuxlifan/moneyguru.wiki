@@ -112,4 +112,8 @@ For the date actions, let's say we are importing a date field "02/03/2010".  Thi
 
 _Logical Design_: Most of the code which provides this feature set is provided directly in the `core.gui.import_window.ImportWindow` class and its associated functions: `_swap_*` where `*` indicates the various actions that are available.  These actions are coded into the `ImportWindow` class, where just prior to showing the window, the list of available actions is refreshed.
 
-_Data Flow_: ...
+_Sequence and Data Flow_: When the user presses "Import...", the application allows the user to pick a path.  That path is presented to a sequence of loaders which try to read the file: native XML, ofx, qif, and csv. See `core.gui.main_window.MainWindow.parse_file_for_import`.  After this, we end up getting to the `core.gui.import_window.ImportWindow` through `core.gui.main_window.MainWindow.load_parsed_file_for_import`.  If we load a CSV file, we'll take a small interlude through the `core.gui.csv_options.CSVOptions` class which provides some layout options for the file.  However, we still end up back at `load_parsed_file_for_import` via the `CSVOptions.continue_import` function.
+
+At this point, the user has the ability to click the button labelled "Fix", which is named `swapButton` in most of the UI controller code.  UI controller code for this button interacts with the controller code via two functions, `can_perform_swap` and `perform_swap`.  
+
+These functions operate on `core.gui.import_window.AccountPane` objects which wrap accounts loaded ... (more)
