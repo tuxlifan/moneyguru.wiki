@@ -109,3 +109,7 @@ The selectable changes include date format changes, switching the description an
 This does match a little of our conditionals, however, in that the date fields are checked to ensure that left portion of the date field matches before allowing the rule to be applied.  For example, using a two digit year on the date field will not allow any of the date actions to be applied.  In addition, the actions also appear to be post-parsing.  You can see that any action can be applied twice, so our invert amounts can be applied twice to get the original result.  
 
 For the date actions, let's say we are importing a date field "02/03/2010".  This enables the "Fix" button, and pressing visually changes the "02/03/10" to "10/02/03".  Pressing again changes it back to the original representation, which would indicate that the data structure with parsed year was being used rather than the string being manipulated (otherwise it would no longer match and the rule could not be applied).
+
+_Logical Design_: Most of the code which provides this feature set is provided directly in the `core.gui.import_window.ImportWindow` class and its associated functions: `_swap_*` where `*` indicates the various actions that are available.  These actions are coded into the `ImportWindow` class, where just prior to showing the window, the list of available actions is refreshed.
+
+_Data Flow_: ...
