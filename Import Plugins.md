@@ -1,4 +1,4 @@
-#Import Rules (Intelligent Import Autofill)
+#Import Plugins
 
 This page will describe changes proposed for the intelligent import auto fill implemented through "import rules".  This feature was spurred by ticket [#26](../issues/26).
 
