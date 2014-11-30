@@ -47,9 +47,31 @@ Each time, the user is typing in the mapped account name and saying to herself, 
 
 We'd like to avoid that impression, but we can't predict these subtleties.
 
-## Feature: Import Rules
+## Feature: Import Plugins
 
-Enter an intelligent import autofill feature implemented through "Import Rules".  These will have a user interface inspired by [Outlook's e-mail management rules](https://support.office.com/en-ca/article/Manage-email-messages-by-using-rules-50307363-0e79-4f6a-95c0-04b922a2ff13) or the [if-this-then-that](https://ifttt.com/wtf) style.
+Enter an intelligent import autofill feature implemented through "Import Plugins".  The task is to expose enough of the moneyguru data model during the post processing of a loaded file for import that said plugin could manipulate the data before progressing it into the document.
+
+Here are some example plugins.  It's important to note that we'd like to give the ability to the user to enable or disable these plugins, as well as provide some mechanism to tune or change preferences about them as well.
+
+### Example Import Plugin: Import Actions (easiest to implement)
+
+We'd like the encapsulate an action to be performed on a row (transaction) of an import table.  We'd need to query the plugin which represents this encapsulated action of it's name, and what it does.  We provide the plugin with a transaction, where the transaction is chosen via a user interaction or some setting proxied through the application.
+
+Some interesting actions could include "Combine", "Merge", "Set To", "Invert", and "Swap".  See, for example [the csv loader's mergeable fields](../../tree/master/core/loader/csv.py#L44) or [the ability to swap date/time fields](../../tree/master/core/gui/import_window.py#L292) (described in the later section in existing implementation).
+
+Some of these actions may require default parameters.  For instance, merge or combine which two fields of the transaction?  Or set a certain field to what?
+
+### Example Import Plugin: Intelligent Autofill Via Heuristic (most useful)
+
+The purpose of our heuristic plugin would be to take a first stab at making changes to the transactions that appear in the loaded file for import, and allowing the user to see the result of this post-processing.
+
+Let's say we make the import table editable.  When the user edits the import table, the plugin will be told which transaction was changed.  The plugin would have to be given some storage space to remember these edited values.  We'd also like to give the user a view of what was changed as well as the ability to tell the heuristic when it made a wrong guess.
+
+### Example Import Plugin: Import Rules (more convenient for non-programmers)
+
+If the prior two plugins were able to be implemented, then we may also be able to give non-developer users of the product some simple rule-based user interface to manage the import process.  This would mean that this type of plugin would have the least priority.
+
+These will have a user interface inspired by [Outlook's e-mail management rules](https://support.office.com/en-ca/article/Manage-email-messages-by-using-rules-50307363-0e79-4f6a-95c0-04b922a2ff13) or the [if-this-then-that](https://ifttt.com/wtf) style.
 
 So, now internal data table will start to expand a little bit, being the placeholder information for the following sentence: "If [Import Column's Row Information] [Is/Is Not] [Conditional] [Conditional Value], Then [Target Column of the Current Row] [Action] [Action Value]."
 
@@ -74,8 +96,6 @@ Most of these are self-explanatory, but we want to fully enumerate possibilities
 * Equal To
 * Contains
 * Matches (Regular Expression)
-
-For "Action", the only value we might start off with is "Set To".  Other actions might be interesting, such as "Combine"/"Merge", which perhaps takes two or more columns the user designates to be merged.  See, for example [the csv loader's mergeable fields](../../tree/master/core/loader/csv.py#L44).  This would mean that there might be more than one value that would need to be presented to the user for selection.  This might be an interesting target for a later iteration on this feature.
 
 The user would be provided an interface (see UI section) for administering these rules:
 
@@ -116,4 +136,50 @@ _Sequence and Data Flow_: When the user presses "Import...", the application all
 
 At this point, the user has the ability to click the button labelled "Fix", which is named `swapButton` in most of the UI controller code.  UI controller code for this button interacts with the controller code via two functions, `can_perform_swap` and `perform_swap`.  
 
-These functions operate on `core.gui.import_window.AccountPane` objects which wrap accounts loaded ... (more)
+These functions operate on `core.gui.import_window.AccountPane` objects which wrap accounts created by the loader provided they are a balance sheet account (asset / liability).  Through the `AccountPane` object, the code in `ImportWindow` accesses the interesting bits of the associated `core.model.account.Account`: it's `entries` (`core.model.entry.EntryList` and `core.model.entry.Entry`) and the associated `transactions` (`core.model.transaction.Transaction` which contains a list of `splits` whose items are of type `core.model.transaction.Split`).
+
+So we have the above data model, and the actions performed on these models ultimately boil down to the following code snippets:
+
+```python
+    def _invert_amounts(self, apply_to_all):
+        if apply_to_all:
+            panes = self.panes
+        else:
+            panes = [self.selected_pane]
+        entries = flatten(p.account.entries for p in panes)
+        txns = dedupe(e.transaction for e in entries)
+        for txn in txns:
+            for split in txn.splits:
+                split.amount = -split.amount
+        # Entries, I don't remember why, hold a copy of their split's amount. It has to be updated.
+        for entry in entries:
+            entry.amount = entry.split.amount
+        self.import_table.refresh()
+```
+
+and
+
+```python
+    def _swap_fields(self, panes, switch_func):
+        entries = flatten(p.account.entries for p in panes)
+        txns = dedupe(e.transaction for e in entries)
+        for txn in txns:
+            switch_func(txn)
+        self.import_table.refresh()
+```
+
+This ultimately boils down to the following pseudo-code:
+
+```python
+    def _perform_an_action_on_import_table(self, *args):
+        txns = do_something_to_get_all_relevant_transactions()
+        for txn in txns:
+            do_something_to_this_transaction(txn)
+        self.import_table.refresh()
+```
+
+This might area may be a good target to implement an "Import Action" plugin to start.
+
+### Import Action Implementation
+
+TBD.
