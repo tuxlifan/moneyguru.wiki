@@ -57,7 +57,7 @@ Here are some example plugins.  It's important to note that we'd like to give th
 
 We'd like the encapsulate an action to be performed on a row (transaction) of an import table.  We'd need to query the plugin which represents this encapsulated action of it's name, and what it does.  We provide the plugin with a transaction, where the transaction is chosen via a user interaction or some setting proxied through the application.
 
-Some interesting actions could include "Combine", "Merge", "Set To", "Invert", and "Swap".  See, for example [the csv loader's mergeable fields](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/loader/csv.py#L44) or [the ability to swap date/time fields](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/gui/import_window.py#L292) (described in the later section in existing implementation).
+Some interesting actions could include "Combine", "Merge", "Set To", "Invert", and "Swap".  See, for example [the csv loader's mergeable fields](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/loader/csv.py#L44) or [the ability to swap date/time fields](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/gui/import_window.py#L292) (described in the later section in existing implementation).
 
 Some of these actions may require default parameters.  For instance, merge or combine which two fields of the transaction?  Or set a certain field to what?
 
@@ -188,20 +188,20 @@ This might area may be a good target to implement an "Import Action" plugin to s
 
 _Existing Tests_: There are several tests that may be impacted by changes, but should not (and will not) be obviated.  They are listed below:
 
-* [test_MMM_date_formats_are_supported](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L20)
-* [test_invert_amounts](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L117)
-* [test_switch_description_payee](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L149)
-* [test_swap_date_texts](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L175)
-* [test_swap_date_texts_after_swap](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L185)
-* [test_can_switch_fields_on_low_day](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L382)
-* [test_switch_day_month](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L382)
-* [test_switch_day_year](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L400)
-* [test_can_switch_fields_on_high_day](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L415)
-* [test_can_switch_fields_on_high_year](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L432)
-* [test_switch_apply_to_all](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L466)
+* [test_MMM_date_formats_are_supported](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L20)
+* [test_invert_amounts](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L117)
+* [test_switch_description_payee](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window.py#L149)
+* [test_swap_date_texts](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L175)
+* [test_swap_date_texts_after_swap](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L185)
+* [test_can_switch_fields_on_low_day](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L382)
+* [test_switch_day_month](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L382)
+* [test_switch_day_year](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L400)
+* [test_can_switch_fields_on_high_day](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L415)
+* [test_can_switch_fields_on_high_year](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L432)
+* [test_switch_apply_to_all](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L466)
 * [test_switch_date_with_common_txn](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L498)
 * [test_switch_description_payee_with_common_txn]
-(../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L505)
+(../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L505)
 
 ### Import Action Implementation
 
