@@ -67,6 +67,12 @@ The purpose of our heuristic plugin would be to take a first stab at making chan
 
 Let's say we make the import table editable.  When the user edits the import table, the plugin will be told which transaction was changed.  The plugin would have to be given some storage space to remember these edited values.  We'd also like to give the user a view of what was changed as well as the ability to tell the heuristic when it made a wrong guess.
 
+### Example Import Plugin: Auto-reconciliation and Transfer Recognition
+
+Perhaps we could write an import plugin which would examine the content of the imported file, looking for transactions in the existing document which match the date.  If the transfer is from the target account to another account as part of the import, then the plugin would recognize that this was a transfer and remove the duplicate transaction.  
+
+Another scenario, let's say there was a transaction in a checking asset account with a date of 11/20/2014 the payee of "Joe Plumber" and check number "402".  We have an import from our bank, and it has our check number in it.  The auto-reconciliation plugin could find the matching check number, verify the amounts match and provide the user with feedback as to which transactions could be reconciled against the account.
+
 ### Example Import Plugin: Import Rules (more convenient for non-programmers)
 
 If the prior two plugins were able to be implemented, then we may also be able to give non-developer users of the product some simple rule-based user interface to manage the import process.  This would mean that this type of plugin would have the least priority.
@@ -179,6 +185,23 @@ This ultimately boils down to the following pseudo-code:
 ```
 
 This might area may be a good target to implement an "Import Action" plugin to start.
+
+_Existing Tests_: There are several tests that may be impacted by changes, but should not (and will not) be obviated.  They are listed below:
+
+* [test_MMM_date_formats_are_supported](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L20)
+* [test_invert_amounts](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L117)
+* [test_switch_description_payee](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L149)
+* [test_swap_date_texts](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L175)
+* [test_swap_date_texts_after_swap](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L185)
+* [test_can_switch_fields_on_low_day](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L382)
+* [test_switch_day_month](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L382)
+* [test_switch_day_year](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L400)
+* [test_can_switch_fields_on_high_day](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L415)
+* [test_can_switch_fields_on_high_year](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L432)
+* [test_switch_apply_to_all](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L466)
+* [test_switch_date_with_common_txn](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L498)
+* [test_switch_description_payee_with_common_txn]
+(../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L505)
 
 ### Import Action Implementation
 
