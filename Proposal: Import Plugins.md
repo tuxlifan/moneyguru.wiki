@@ -57,7 +57,7 @@ Here are some example plugins.  It's important to note that we'd like to give th
 
 We'd like the encapsulate an action to be performed on a row (transaction) of an import table.  We'd need to query the plugin which represents this encapsulated action of it's name, and what it does.  We provide the plugin with a transaction, where the transaction is chosen via a user interaction or some setting proxied through the application.
 
-Some interesting actions could include "Combine", "Merge", "Set To", "Invert", and "Swap".  See, for example [the csv loader's mergeable fields](../tree/master/core/loader/csv.py#L44) or [the ability to swap date/time fields](../tree/master/core/gui/import_window.py#L292) (described in the later section in existing implementation).
+Some interesting actions could include "Combine", "Merge", "Set To", "Invert", and "Swap".  See, for example [the csv loader's mergeable fields](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/loader/csv.py#L44) or [the ability to swap date/time fields](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/gui/import_window.py#L292) (described in the later section in existing implementation).
 
 Some of these actions may require default parameters.  For instance, merge or combine which two fields of the transaction?  Or set a certain field to what?
 
