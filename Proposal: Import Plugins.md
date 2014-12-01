@@ -188,20 +188,20 @@ This might area may be a good target to implement an "Import Action" plugin to s
 
 _Existing Tests_: There are several tests that may be impacted by changes, but should not (and will not) be obviated.  They are listed below:
 
-* [test_MMM_date_formats_are_supported](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L20)
-* [test_invert_amounts](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L117)
+* [test_MMM_date_formats_are_supported](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L20)
+* [test_invert_amounts](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L117)
 * [test_switch_description_payee](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L149)
-* [test_swap_date_texts](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L175)
-* [test_swap_date_texts_after_swap](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L185)
-* [test_can_switch_fields_on_low_day](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L382)
-* [test_switch_day_month](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L382)
-* [test_switch_day_year](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L400)
-* [test_can_switch_fields_on_high_day](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L415)
-* [test_can_switch_fields_on_high_year](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L432)
-* [test_switch_apply_to_all](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L466)
-* [test_switch_date_with_common_txn](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L498)
+* [test_swap_date_texts](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L175)
+* [test_swap_date_texts_after_swap](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L185)
+* [test_can_switch_fields_on_low_day](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L382)
+* [test_switch_day_month](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L382)
+* [test_switch_day_year](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L400)
+* [test_can_switch_fields_on_high_day](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L415)
+* [test_can_switch_fields_on_high_year](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L432)
+* [test_switch_apply_to_all](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L466)
+* [test_switch_date_with_common_txn](../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L498)
 * [test_switch_description_payee_with_common_txn]
-(../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window.py#L505)
+(../tree/31eb54f79d46228c941d4c5238d607e6350526a1/core/tests/gui/import_window_test.py#L505)
 
 ### Import Action Implementation
 
