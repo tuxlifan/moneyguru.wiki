@@ -122,13 +122,15 @@ Everything up to the target column is the same, so it might be interesting to pr
 
 This would suggest that perhaps our conditionals and our actions should be separate.  This might allow the user to select or apply an action regardless of the conditional, or change the conditional without affecting the action.
 
-## Implementation
+# Implementation
 
 There is a user experience, data flow, and logical component design.  We'll first examine the closest matching existing feature set.
 
-### Existing Features
+## Existing Features
 
-_User Experience_: Currently, the import window of MoneyGuru has a small section to the import window labeled, "Are some fields wrong?  Fix them!"  This comes with a small checkbox which allows the change to be applied to all accounts, which will apply the action to all open tabs and every row inside those tabs.
+### User Experience
+
+Currently, the import window of MoneyGuru has a small section to the import window labeled, "Are some fields wrong?  Fix them!"  This comes with a small checkbox which allows the change to be applied to all accounts, which will apply the action to all open tabs and every row inside those tabs.
 
 The selectable changes include date format changes, switching the description and payee fields, and inverting the amount field.  These are really the action part of our import rules in the absence of conditionals.  
 
@@ -136,9 +138,13 @@ This does match a little of our conditionals, however, in that the date fields a
 
 For the date actions, let's say we are importing a date field "02/03/2010".  This enables the "Fix" button, and pressing visually changes the "02/03/10" to "10/02/03".  Pressing again changes it back to the original representation, which would indicate that the data structure with parsed year was being used rather than the string being manipulated (otherwise it would no longer match and the rule could not be applied).
 
-_Logical Design_: Most of the code which provides this feature set is provided directly in the `core.gui.import_window.ImportWindow` class and its associated functions: `_swap_*` where `*` indicates the various actions that are available.  These actions are coded into the `ImportWindow` class, where just prior to showing the window, the list of available actions is refreshed.
+### Logical Design
 
-_Sequence and Data Flow_: When the user presses "Import...", the application allows the user to pick a path.  That path is presented to a sequence of loaders which try to read the file: native XML, ofx, qif, and csv. See `core.gui.main_window.MainWindow.parse_file_for_import`.  After this, we end up getting to the `core.gui.import_window.ImportWindow` through `core.gui.main_window.MainWindow.load_parsed_file_for_import`.  If we load a CSV file, we'll take a small interlude through the `core.gui.csv_options.CSVOptions` class which provides some layout options for the file.  However, we still end up back at `load_parsed_file_for_import` via the `CSVOptions.continue_import` function.
+Most of the code which provides this feature set is provided directly in the `core.gui.import_window.ImportWindow` class and its associated functions: `_swap_*` where `*` indicates the various actions that are available.  These actions are coded into the `ImportWindow` class, where just prior to showing the window, the list of available actions is refreshed.
+
+### Sequence and Data Flow
+
+When the user presses "Import...", the application allows the user to pick a path.  That path is presented to a sequence of loaders which try to read the file: native XML, ofx, qif, and csv. See `core.gui.main_window.MainWindow.parse_file_for_import`.  After this, we end up getting to the `core.gui.import_window.ImportWindow` through `core.gui.main_window.MainWindow.load_parsed_file_for_import`.  If we load a CSV file, we'll take a small interlude through the `core.gui.csv_options.CSVOptions` class which provides some layout options for the file.  However, we still end up back at `load_parsed_file_for_import` via the `CSVOptions.continue_import` function.
 
 At this point, the user has the ability to click the button labelled "Fix", which is named `swapButton` in most of the UI controller code.  UI controller code for this button interacts with the controller code via two functions, `can_perform_swap` and `perform_swap`.  
 
@@ -186,7 +192,9 @@ This ultimately boils down to the following pseudo-code:
 
 This might area may be a good target to implement an "Import Action" plugin to start.
 
-_Existing Tests_: There are several tests that may be impacted by changes, but should not (and will not) be obviated.  They are listed below:
+### Tests
+
+There are several tests that may be impacted by changes, but should not (and will not) be obviated.  They are listed below:
 
 * [test_MMM_date_formats_are_supported](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L20)
 * [test_invert_amounts](../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L117)
@@ -203,6 +211,35 @@ _Existing Tests_: There are several tests that may be impacted by changes, but s
 * [test_switch_description_payee_with_common_txn]
 (../tree/e85139df532f8de434d3654257b1075bd861bb65/core/tests/gui/import_window_test.py#L505)
 
-### Import Action Implementation
+## Import Action Plugin Implementation
 
-TBD.
+The idea with the import action plugin will be to provide an interface consisting of two methods: 
+
+```python
+class IImportActionPerformer(interface):
+    def get_action_name():
+        """
+        Returns the name of the actions to be performed.
+        """
+
+    def can_perform_action(txns):
+        """
+        Operates on the provided transactions to determine if it is 
+        possible to perform the implemented action.
+        It is important to not modify the provided transactions.
+        (can we deep copy at this point, or just trust in the plugin developer?)
+
+        :param: list of :class:`core.model.transaction.Transaction`
+        :return: Boolean indicated if the action can (True) or can not (False) be performed.
+        """
+
+    def perform_action(txns, apply_to_all=False):
+        """
+        Operates on the provided transactions, modifying them per the implemented action.
+        :param: txns- list of :class:`core.model.transaction.Transaction`
+        :param: apply_to_all- boolean value indicating if the action should be performed to all transactions.
+        """
+
+```
+
+Our existing swap and inversions would be broken out as plugins implementing this interface.  This would also give users or plugin developers a template to determine how to implement their own import actions.
